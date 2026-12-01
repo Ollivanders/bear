@@ -2,7 +2,6 @@ local wt = require("wezterm")
 local config = wt.config_builder()
 
 require("events").setup()
-require("functions").start_playback_poller()
 
 -- appearance
 config.color_scheme = "Darkside"

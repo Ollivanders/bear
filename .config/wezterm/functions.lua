@@ -3,37 +3,6 @@ local project_dir = wt.home_dir .. "/projects"
 
 local M = {}
 
--- Poll Spotify every 5s. Each config load bumps a generation counter in wt.GLOBAL; timers from
--- older loads see a stale generation and stop, so reloads neither stack nor kill the poller.
-function M.start_playback_poller()
-  local gen = (wt.GLOBAL.playback_poller_gen or 0) + 1
-  wt.GLOBAL.playback_poller_gen = gen
-
-  local function poll()
-    if wt.GLOBAL.playback_poller_gen ~= gen then
-      return
-    end
-    local called, ok, stdout = pcall(wt.run_child_process, {
-      "/usr/bin/osascript",
-      "-e",
-      [[
-        if application "Spotify" is running then
-          tell application "Spotify"
-            if player state is playing then
-              artist of current track & " – " & name of current track
-            end if
-          end tell
-        end if
-      ]],
-    })
-    local playback = called and ok and stdout:gsub("%s+$", "") or ""
-    wt.GLOBAL.playback = wt.truncate_right(playback, 40)
-    wt.time.call_after(5, poll)
-  end
-
-  wt.time.call_after(0, poll)
-end
-
 function M.segments_for_right_status(window)
   local bat = ""
   for _, b in ipairs(wt.battery_info()) do
@@ -48,7 +17,6 @@ function M.segments_for_right_status(window)
     wt.strftime("%a %b %-d %H:%M:%S"),
     wt.hostname(),
     bat,
-    wt.GLOBAL.playback or "",
   }) do
     if seg ~= "" then
       table.insert(segments, seg)
