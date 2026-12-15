@@ -112,6 +112,12 @@ const main = async () => {
     if (unmaps.mappings) {
       unmaps.mappings.forEach((m) => unmap(m))
     }
+    if (unmaps.domainMappings) {
+      Object.entries(unmaps.domainMappings).forEach(([domain, keys]) => {
+        const d = new RegExp(domain.replace(/\./g, "\\."))
+        keys.forEach((k) => unmap(k, d))
+      })
+    }
     if (unmaps.searchAliases) {
       Object.entries(unmaps.searchAliases).forEach(([leader, items]) => {
         items.forEach((v) => removeSearchAlias(v, leader))

@@ -1600,4 +1600,73 @@ actions.copyJiraTicketId = () => {
   }
 };
 
+actions.slack = {}
+// Workspace URL (e.g. https://foo.slack.com/) for a team ID, from Slack's local config
+actions.slack.getTeamUrl = (teamId) => {
+  try {
+    const cfg = JSON.parse(localStorage.getItem("localConfig_v2"))
+    return cfg?.teams?.[teamId]?.url
+  } catch (e) {
+    return undefined
+  }
+}
+
+actions.slack.copyThreadLink = () => {
+  // e.g. /client/T0123/C0123/thread/C0123-1700000000.123456
+  const match = window.location.pathname.match(
+    /\/client\/([A-Z0-9]+)\/[A-Z0-9]+\/thread\/([A-Z0-9]+)-(\d+)\.(\d+)/
+  )
+  if (!match) {
+    Front.showBanner("no open thread found in url")
+    return
+  }
+  const [, teamId, channel, sec, frac] = match
+  const base = (
+    actions.slack.getTeamUrl(teamId) ?? "https://app.slack.com/"
+  ).replace(/\/?$/, "/")
+  const url = `${base}archives/${channel}/p${sec}${frac}`
+  Clipboard.write(url)
+  Front.showBanner(`copied: ${url}`)
+}
+
+const isVisible = (el) => el && el.getClientRects().length > 0
+
+// Find a visible button whose aria-label (or text) matches re, optionally within root
+actions.slack.findButton = (re, root = document) =>
+  [...root.querySelectorAll("button, [role=button]")].find(
+    (b) =>
+      isVisible(b) &&
+      re.test(b.getAttribute("aria-label") || b.textContent.trim())
+  )
+
+const threadPaneSelector =
+  '[data-qa="threads_flexpane"], .p-threads_flexpane, .p-flexpane'
+
+actions.slack.focusComposer = (inThread = false) => {
+  const editors = [
+    ...document.querySelectorAll('.ql-editor[contenteditable="true"]'),
+  ].filter(isVisible)
+  const el = editors.find(
+    (e) => !!e.closest(threadPaneSelector) === inThread
+  )
+  if (!el) {
+    Front.showBanner(`slack: ${inThread ? "thread " : ""}composer not found`)
+    return
+  }
+  Hints.dispatchMouseClick(el)
+  el.focus()
+}
+
+actions.slack.closeThread = () => {
+  const pane = document.querySelector(threadPaneSelector)
+  const btn =
+    (pane && actions.slack.findButton(/^close/i, pane)) ||
+    document.querySelector('[data-qa="close_flexpane"]')
+  if (!btn) {
+    Front.showBanner("slack: no thread pane open")
+    return
+  }
+  btn.click()
+}
+
 export default actions

@@ -40,6 +40,15 @@ const unmaps = {
     "<Ctrl-j>",
     "<Ctrl-h>",
   ],
+  // Per-site: hand these keys to the site's own shortcuts
+  domainMappings: {
+    // Slack: arrow-select a message, then e (edit), r (react), t (thread),
+    // a (to-do), s (forward), u (unread), m (remind), l (copy link)
+    "app.slack.com": [
+      "e", "r", "t", "a", "s", "u", "m", "l",
+      "<ArrowUp>", "<ArrowDown>", "<ArrowLeft>", "<ArrowRight>",
+    ],
+  },
   searchAliases: {
     s: ["g", "d", "b", "e", "w", "s", "h", "y"],
   },
@@ -673,6 +682,44 @@ maps["claude.ai"] = [
     leader: "",
     description: "Focus input",
     callback: () => setTimeout(() => Hints.dispatchMouseClick(document.querySelector(".ProseMirror[contenteditable=true]")), 0),
+  },
+]
+
+maps["app.slack.com"] = [
+  {
+    alias: "y",
+    description: "Copy link to open thread",
+    callback: actions.slack.copyThreadLink,
+  },
+  {
+    alias: "Y",
+    description: "Copy link to message (hints)",
+    callback: () =>
+      Hints.create("a.c-timestamp", (a) => {
+        Clipboard.write(a.href)
+        Front.showBanner(`copied: ${a.href}`)
+      }),
+  },
+  {
+    alias: "i",
+    leader: "",
+    description: "Focus message input",
+    callback: () => setTimeout(() => actions.slack.focusComposer(false), 0),
+  },
+  {
+    alias: "I",
+    description: "Focus thread reply input",
+    callback: () => setTimeout(() => actions.slack.focusComposer(true), 0),
+  },
+  {
+    alias: "x",
+    description: "Close thread pane",
+    callback: actions.slack.closeThread,
+  },
+  {
+    alias: "p",
+    description: "Pass keys through to Slack for 2s",
+    callback: () => api.Normal.passThrough(2000),
   },
 ]
 
