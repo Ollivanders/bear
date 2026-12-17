@@ -685,6 +685,32 @@ maps["claude.ai"] = [
   },
 ]
 
+maps["accounts.google.com"] = [
+  {
+    alias: "a",
+    description: "OAuth: pick account / click Allow or Continue",
+    callback: () => {
+      const email = "oliver.baxandall@talostrading.com"
+      const visible = (el) => el.offsetParent !== null
+      const buttons = [...document.querySelectorAll("button, [role=button], [role=link]")].filter(visible)
+      const target =
+        ["allow", "continue", "next"]
+          .map((w) => buttons.find((el) => el.innerText.trim().toLowerCase() === w))
+          .find(Boolean) ||
+        document.querySelector(`[data-identifier="${email}"], [data-email="${email}"]`) ||
+        [...document.querySelectorAll("li, div")]
+          .filter((el) => visible(el) && el.innerText.includes(email))
+          .pop()
+      if (!target) {
+        Front.showBanner("no allow/continue/account found")
+        return
+      }
+      Hints.dispatchMouseClick(target)
+      Front.showBanner(`clicked: ${target.innerText.trim().split("\n")[0]}`)
+    },
+  },
+]
+
 maps["app.slack.com"] = [
   {
     alias: "y",
