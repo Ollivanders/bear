@@ -16,6 +16,7 @@ ENABLE_CORRECTION="true"
 COMPLETION_WAITING_DOTS="true"
 ZSH_CUSTOM="${HOME}/.zsh-custom"
 ZSH_CACHE_DIR="${HOME}/.zsh-cache"
+ZSH_COMPDUMP="${ZSH_CACHE_DIR}/zcompdump-${ZSH_VERSION}"
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
