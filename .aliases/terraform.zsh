@@ -7,6 +7,8 @@ alias twl="terraform workspace list"
 alias tfa="terraform apply"
 alias tfp="terraform plan"
 alias tfi="terraform init"
+alias tfia="terraform init && terraform apply"
+alias tfip="terraform init && terraform plan"
 alias tfo="terraform output"
 alias tss='terraform state list | fzf --multi --bind "tab:toggle+down" | while IFS= read -r addr; do terraform state show "$addr"; done'
 alias tsf='terraform state list | fzf --multi --bind "tab:toggle+down"'
