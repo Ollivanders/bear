@@ -37,7 +37,6 @@ plugins=(
   git-extras
   gitfast
   nvm
-  terraform
   vi-mode
 )
 
