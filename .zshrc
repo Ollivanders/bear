@@ -70,3 +70,5 @@ VI_MODE_SET_CURSOR=true
 # bindkey -M viins 'jj' vi-cmd-mode
 MODE_INDICATOR="%F{white}+%f"
 INSERT_MODE_INDICATOR="%F{yellow}+%f"
+
+export PATH="$PATH:/Users/ollivander/.local/bin"

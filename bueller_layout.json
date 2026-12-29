@@ -27,7 +27,7 @@
       "LT(2,KC_K)",
       "LT(6,KC_L)",
       "LSFT_T(KC_SCLN)",
-      "KC_Z",
+      "LCTL_T(KC_Z)",
       "LCTL_T(KC_X)",
       "LALT_T(KC_C)",
       "LGUI_T(KC_V)",
@@ -39,7 +39,7 @@
       "KC_SLSH",
       "KC_LGUI",
       "LT(7,KC_SPC)",
-      "LT(7,KC_SPC)",
+      "LT(7,KC_ENT)",
       "KC_BSPC"
     ],
     [
@@ -254,12 +254,12 @@
       "KC_TRNS",
       "KC_TRNS",
       "KC_LSFT",
-      "KC_LSFT",
-      "KC_TRNS",
+      "KC_LCTL",
+      "KC_LGUI",
       "KC_TRNS"
     ],
     [
-      "KC_TRNS",
+      "KC_GRV",
       "KC_TRNS",
       "KC_COLN",
       "KC_ESC",
@@ -279,7 +279,7 @@
       "KC_UP",
       "KC_RGHT",
       "KC_TRNS",
-      "KC_TRNS",
+      "KC_LCTL",
       "KC_TRNS",
       "KC_TRNS",
       "KC_EXLM",
@@ -289,7 +289,7 @@
       "RALT_T(KC_COMM)",
       "RCTL_T(KC_DOT)",
       "QK_BOOT",
-      "KC_TRNS",
+      "KC_LGUI",
       "KC_TAB",
       "KC_NO",
       "KC_TRNS"
